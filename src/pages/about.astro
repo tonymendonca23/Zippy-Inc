@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About Us" description="Learn about Zippy's Inc, Guyana's dedicated local courier and domestic transport service.">
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 bg-[var(--color-brand-dark)] overflow-hidden">
+    <div class="absolute inset-0 bg-[url('/assets/background.svg')] opacity-10 mix-blend-overlay"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 animate-[slideUp_0.6s_ease-out]">About Zippy's</h1>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto animate-[slideUp_0.8s_ease-out]">Connecting every corner of Guyana with reliable, local transport.</p>
+    </div>
+  </section>
+
+  <!-- Company Overview -->
+  <section class="py-24 bg-white dark:bg-[#0b1120]">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+        <div class="w-full lg:w-1/2 space-y-6">
+          <span class="text-[var(--color-brand-light)] font-bold tracking-wider uppercase text-sm border-l-4 border-[var(--color-brand-light)] pl-3">Our Mission</span>
+          <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white leading-tight">100% LOCAL. <br/> 100% RELIABLE.</h2>
+          <div class="w-20 h-1.5 bg-[var(--color-brand-light)]"></div>
+          
+          <div class="prose prose-lg dark:prose-invert text-gray-600 dark:text-gray-400 font-medium">
+            <p>
+              Unlike international shipping companies that only care about moving boxes from Miami to Georgetown, <strong>Zippy's Inc</strong> is built differently. We are a locally owned and operated logistics company dedicated entirely to serving the domestic Guyanese market.
+            </p>
+            <p>
+              Whether you are a small business owner in need of daily inventory drops to Parika, or a family relocating from the East Coast to Linden, we provide the localized fleet and the geographical expertise to get it done. 
+            </p>
+            <p>
+              We pride ourselves on transparent GYD pricing, avoiding the hidden "customs fees" and "international handling" surcharges you see elsewhere.
+            </p>
+          </div>
+          
+          <div class="pt-4">
+            <a href="https://www.facebook.com/zippyscouriergy" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 bg-[#1877F2] text-white font-bold rounded-lg hover:bg-[#166fe5] transition-colors shadow-md">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Join 1K+ Followers on Facebook
+            </a>
+          </div>
+        </div>
+        
+        <div class="w-full lg:w-1/2">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[var(--color-brand-light)] p-8 text-center text-white" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);">
+              <h3 class="text-5xl font-black mb-2 text-[var(--color-brand-dark)]">5+</h3>
+              <p class="font-bold uppercase tracking-wider">Years Active</p>
+            </div>
+            <div class="bg-[var(--color-brand-dark)] p-8 text-center text-white mt-12" style="clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);">
+              <h3 class="text-5xl font-black mb-2 text-[var(--color-brand-light)]">10+</h3>
+              <p class="font-bold uppercase tracking-wider">Regions Served</p>
+            </div>
+            <div class="col-span-2 bg-gray-100 dark:bg-gray-800 p-8 flex items-center justify-between shadow-[8px_8px_0px_0px_rgba(30,158,73,1)]">
+              <div>
+                <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-1 uppercase">Our Guarantee</h3>
+                <p class="text-gray-600 dark:text-gray-400 font-medium">Safe transit, competitive rates, and zero excuses.</p>
+              </div>
+              <svg class="w-12 h-12 text-[var(--color-brand-light)] hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24 bg-gray-50 dark:bg-[#0f172a]">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-[var(--color-brand-light)] font-bold tracking-wider uppercase text-sm border-l-4 border-[var(--color-brand-light)] pl-3">The Local Advantage</span>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mt-4">BUILT FOR GUYANA</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Reliability -->
+        <div class="bg-white dark:bg-[#0b1120] p-8 shadow-sm border-t-4 border-[var(--color-brand-light)] group hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 bg-[var(--color-brand-light)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-brand-light)] transition-colors" style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);">
+            <svg class="w-7 h-7 text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3 uppercase">Total Reliability</h3>
+          <p class="text-gray-600 dark:text-gray-400 font-medium">We stand by our 24-48 hour delivery window. No waiting for cargo ships to clear customs—we move immediately.</p>
+        </div>
+
+        <!-- Safety -->
+        <div class="bg-white dark:bg-[#0b1120] p-8 shadow-sm border-t-4 border-[var(--color-brand-dark)] group hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 bg-[var(--color-brand-dark)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-brand-dark)] transition-colors" style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);">
+            <svg class="w-7 h-7 text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3 uppercase">Safety of Cargo</h3>
+          <p class="text-gray-600 dark:text-gray-400 font-medium">From delicate parcels to heavy appliances, our fleet navigates Guyanese roads with the utmost care to ensure zero damage.</p>
+        </div>
+
+        <!-- Speed -->
+        <div class="bg-white dark:bg-[#0b1120] p-8 shadow-sm border-t-4 border-[var(--color-brand-light)] group hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 bg-[var(--color-brand-light)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-brand-light)] transition-colors" style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);">
+            <svg class="w-7 h-7 text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)] group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3 uppercase">Unmatched Speed</h3>
+          <p class="text-gray-600 dark:text-gray-400 font-medium">Because we focus purely on local logistics, our dispatch times are unmatched. Schedule today, delivered tomorrow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

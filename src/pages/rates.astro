@@ -1,0 +1,169 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const rates = [
+  { area: "Central Georgetown", rate: "$500 GYD" },
+  { area: "Kitty Campbellville", rate: "$700 GYD" },
+  { area: "North/East/South/West Ruimveldt", rate: "$700 GYD" },
+  { area: "Prashad Nagar / Bel Air / Lamaha Gardens", rate: "$1,000 GYD" },
+  { area: "East Bank Demerara", rate: "$1,500 GYD" },
+  { area: "West Coast Demerara", rate: "$1,500 GYD" },
+  { area: "East Coast Demerara", rate: "$1,500 GYD" },
+  { area: "Linden", rate: "$1,800 GYD" },
+  { area: "Parika Backdam", rate: "$2,000 GYD" },
+  { area: "New Amsterdam", rate: "$3,000 GYD" },
+  { area: "Rosehall", rate: "$4,500 GYD" },
+  { area: "Essequibo Coast to Anna Regina", rate: "$5,000 GYD" },
+  { area: "Mahdia", rate: "$5,000 GYD" },
+  { area: "Bartica / Charity / Corentyne", rate: "$6,000 GYD" },
+];
+---
+
+<Layout title="Local Rates & Calculator" description="Check our local delivery rates and estimate your logistics costs within Guyana.">
+  <section class="relative pt-32 pb-20 bg-[var(--color-brand-dark)] overflow-hidden">
+    <div class="absolute inset-0 bg-[url('/assets/background.svg')] opacity-10 mix-blend-overlay"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 animate-[slideUp_0.6s_ease-out]">Local Rates & Calculator</h1>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto animate-[slideUp_0.8s_ease-out]">Transparent pricing for all your local delivery and transport needs in Guyana.</p>
+    </div>
+  </section>
+
+  <section class="py-20 bg-gray-50 dark:bg-[#0f172a]">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        
+        <!-- Rates Table -->
+        <div class="space-y-6">
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Delivery Prices</h2>
+          <p class="text-gray-600 dark:text-gray-400">
+            Standard delivery rates across major regions in Guyana. Guaranteed delivery within 24-48 hours.
+          </p>
+          
+          <div class="bg-white dark:bg-[#0b1120] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-white/5">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[var(--color-brand-light)]/10">
+                  <th class="px-6 py-4 text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider border-b border-gray-100 dark:border-white/5">Area</th>
+                  <th class="px-6 py-4 text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider border-b border-gray-100 dark:border-white/5">Rate (GYD)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+                {rates.map((rate) => (
+                  <tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">{rate.area}</td>
+                    <td class="px-6 py-4 text-gray-600 dark:text-gray-400">{rate.rate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 dark:bg-yellow-900/20">
+            <p class="text-sm text-yellow-800 dark:text-yellow-200">
+              <strong>Please note:</strong> An additional fee of $500 GYD applies if your package is not readily available for pickup at a third-party store. Surcharges apply for specific out-of-town zones (e.g., Dairy, Belle West, Timehri Junction).
+            </p>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="bg-white dark:bg-[#0b1120] p-8 md:p-10 rounded-3xl shadow-xl border border-gray-100 dark:border-white/5 relative overflow-hidden h-fit">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-[var(--color-brand-light)]/10 rounded-full blur-3xl"></div>
+          
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 relative z-10">Estimate Local Delivery Cost</h2>
+          
+          <form id="calculator-form" class="space-y-6 relative z-10" onsubmit="event.preventDefault();">
+            <div class="space-y-2">
+              <label for="delivery-area" class="block text-sm font-bold text-gray-700 dark:text-gray-300">Select Delivery Region</label>
+              <select id="delivery-area" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-transparent text-gray-900 dark:text-white focus:ring-2 focus:ring-[var(--color-brand-light)] outline-none transition-all">
+                <option value="0" class="dark:bg-gray-800">-- Select an Area --</option>
+                <option value="500" class="dark:bg-gray-800">Central Georgetown</option>
+                <option value="700" class="dark:bg-gray-800">Kitty / Campbellville / Ruimveldt</option>
+                <option value="1000" class="dark:bg-gray-800">Prashad Nagar / Bel Air / Subryanville</option>
+                <option value="1500" class="dark:bg-gray-800">East Bank / West Coast / West Bank Demerara</option>
+                <option value="1800" class="dark:bg-gray-800">Linden</option>
+                <option value="2000" class="dark:bg-gray-800">Parika Backdam</option>
+                <option value="3000" class="dark:bg-gray-800">New Amsterdam</option>
+                <option value="4500" class="dark:bg-gray-800">Rosehall</option>
+                <option value="5000" class="dark:bg-gray-800">Essequibo Coast to Anna Regina / Mahdia</option>
+                <option value="6000" class="dark:bg-gray-800">Bartica / Charity / Corentyne</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-4 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                <input type="checkbox" id="third-party-pickup" class="w-5 h-5 text-[var(--color-brand-light)] border-gray-300 rounded focus:ring-[var(--color-brand-light)]" />
+                <div>
+                  <span class="block text-sm font-bold text-gray-900 dark:text-white">Third-Party Store Pickup</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400">Package not readily available (+$500 GYD)</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-4 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                <input type="checkbox" id="apply-vat" class="w-5 h-5 text-[var(--color-brand-light)] border-gray-300 rounded focus:ring-[var(--color-brand-light)]" checked />
+                <div>
+                  <span class="block text-sm font-bold text-gray-900 dark:text-white">Include Value Added Tax (VAT)</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400">Standard 14% Guyana VAT</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div class="flex justify-between items-end mb-2">
+                <p class="text-sm text-gray-500 font-bold uppercase tracking-wider">Estimated Total</p>
+                <p class="text-xs text-gray-400">Prices in GYD</p>
+              </div>
+              <div class="text-5xl font-black text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)] tracking-tight" id="calc-result">
+                $0.00
+              </div>
+              <p class="text-xs text-gray-500 mt-2">* Final cost may vary based on exact address and special handling requirements.</p>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const areaSelect = document.getElementById('delivery-area') as HTMLSelectElement;
+    const thirdPartyPickup = document.getElementById('third-party-pickup') as HTMLInputElement;
+    const applyVat = document.getElementById('apply-vat') as HTMLInputElement;
+    const resultDisplay = document.getElementById('calc-result');
+
+    // Guyanese Dollar formatting
+    const gydFormatter = new Intl.NumberFormat('en-GY', {
+      style: 'currency',
+      currency: 'GYD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function calculateEstimate() {
+      let baseRate = parseFloat(areaSelect?.value) || 0;
+      let total = baseRate;
+
+      if (baseRate > 0) {
+        // Apply Third Party Pickup Surcharge
+        if (thirdPartyPickup?.checked) {
+          total += 500;
+        }
+
+        // Apply 14% VAT (Value Added Tax for Guyana)
+        if (applyVat?.checked) {
+          total = total * 1.14;
+        }
+      } else {
+        total = 0;
+      }
+
+      if (resultDisplay) {
+        resultDisplay.textContent = gydFormatter.format(total);
+      }
+    }
+
+    areaSelect?.addEventListener('change', calculateEstimate);
+    thirdPartyPickup?.addEventListener('change', calculateEstimate);
+    applyVat?.addEventListener('change', calculateEstimate);
+  </script>
+</Layout>

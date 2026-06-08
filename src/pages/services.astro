@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    id: "domestic-courier",
+    title: "Domestic Courier",
+    subtitle: "Fast package delivery across Guyana",
+    desc: "When you need a parcel delivered locally, skip the hassle of traffic. Whether it's documents for a client in Georgetown or a gift sent to Berbice, our domestic courier service ensures rapid, secure, door-to-door delivery.",
+    icon: "M12 19l9 2-9-18-9 18 9-2zm0 0v-8",
+    features: ["24-48 Hours Transit Time", "Door-to-Door Service", "Real-time WhatsApp Updates"]
+  },
+  {
+    id: "commercial-moves",
+    title: "Commercial Moves",
+    subtitle: "Heavy lifting for scaling businesses",
+    desc: "Moving inventory or relocating your office? Our fleet of specialized trucks is equipped to handle heavy and bulky commercial items. We provide the manpower and the vehicles so your business doesn't miss a beat.",
+    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+    features: ["Specialized Trucks", "Trained Loading Team", "Inventory Protection"]
+  },
+  {
+    id: "third-party-pickup",
+    title: "Third-Party Store Pickup",
+    subtitle: "Shop locally, let us handle the transport",
+    desc: "Bought an appliance, furniture, or online order from a local Guyanese store but don't have a way to get it home? Send us the details. We will pick up your items directly from the retailer and deliver them to your house.",
+    icon: "M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z",
+    features: ["Retailer Coordination", "Heavy Appliance Handling", "Flat Rate Surcharge ($500 GYD)"]
+  }
+];
+---
+
+<Layout title="Services" description="Explore our domestic courier, commercial moving, and third-party pickup services at Zippy's Inc.">
+  <section class="relative pt-32 pb-20 bg-[var(--color-brand-dark)] overflow-hidden">
+    <div class="absolute inset-0 bg-[url('/assets/background.svg')] opacity-10 mix-blend-overlay"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 animate-[slideUp_0.6s_ease-out]">Our Services</h1>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto animate-[slideUp_0.8s_ease-out]">Comprehensive local logistics tailored for Guyanese businesses and residents.</p>
+    </div>
+  </section>
+
+  <section class="py-24 bg-gray-50 dark:bg-[#0f172a]">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-24">
+        {services.map((service, index) => (
+          <div class={`flex flex-col lg:flex-row gap-12 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+            <!-- Image / Graphic representation -->
+            <div class="w-full lg:w-1/2">
+              <div class="relative w-full aspect-[4/3] rounded-none overflow-hidden shadow-[8px_8px_0px_0px_rgba(30,158,73,1)] group" style="clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);">
+                <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-brand-dark)] to-[var(--color-brand-light)] opacity-95 transition-opacity duration-300 group-hover:opacity-100"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <svg class="w-32 h-32 text-white/80 group-hover:scale-110 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={service.icon} />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="w-full lg:w-1/2 space-y-6">
+              <span class="text-[var(--color-brand-light)] font-bold tracking-wider uppercase text-sm border-l-4 border-[var(--color-brand-light)] pl-3">{service.subtitle}</span>
+              <h2 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white uppercase">{service.title}</h2>
+              <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
+                {service.desc}
+              </p>
+              
+              <ul class="space-y-4 pt-4">
+                {service.features.map(feature => (
+                  <li class="flex items-center gap-4">
+                    <div class="w-8 h-8 bg-[var(--color-brand-light)]/20 flex items-center justify-center flex-shrink-0" style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);">
+                      <svg class="w-4 h-4 text-[var(--color-brand-dark)] dark:text-[var(--color-brand-light)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <span class="text-gray-900 dark:text-gray-200 font-bold tracking-wide uppercase text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <div class="pt-8">
+                <a href="/rates" class="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-brand-dark)] dark:bg-[var(--color-brand-light)] text-white dark:text-gray-900 hover:bg-[var(--color-brand-light)] dark:hover:bg-white font-black uppercase tracking-wider transition-colors shadow-lg group">
+                  View Rates
+                  <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
